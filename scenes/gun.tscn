@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3 uid="uid://c710g5pacfyjq"]
+
+[ext_resource type="Script" uid="uid://cbjgyuytohpwm" path="res://scripts/gun.gd" id="1_vk1bi"]
+[ext_resource type="Texture2D" uid="uid://bjv2a1l4ybvco" path="res://assets/units/gun_rifle_v01.png" id="2_dk5gl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dk5gl"]
+radius = 320.0
+
+[node name="gun" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_vk1bi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_dk5gl")
+
+[node name="Marker2D(weapon piv)" type="Marker2D" parent="."]
+visible = false
+
+[node name="GunRifleV01" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(64, 0)
+rotation = 1.5707964
+texture = ExtResource("2_dk5gl")
+
+[node name="GunTimer" type="Timer" parent="."]
+process_callback = 0
+
+[node name="shootingpoint" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(104, -7.9999995)
+rotation = -3.1415925

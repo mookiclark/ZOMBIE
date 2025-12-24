@@ -1,0 +1,43 @@
+[gd_scene load_steps=6 format=3 uid="uid://jq33sf4grirt"]
+
+[ext_resource type="Script" uid="uid://dbtnlab1134qm" path="res://character_body_2d.gd" id="1_eocwv"]
+[ext_resource type="Texture2D" uid="uid://dy48ijqvi1h7l" path="res://assets/units/unit_zombie_topdown_tank_v01.png" id="2_shqln"]
+[ext_resource type="Texture2D" uid="uid://dvg1kt2ksqbqo" path="res://assets/units/unit_zombie_topdown_tank_hitflash_v01.png" id="3_shqln"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_x6dc4"]
+radius = 56.0357
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x6dc4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_shqln")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_shqln")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_shqln")
+}],
+"loop": false,
+"name": &"hitflash",
+"speed": 10.0
+}]
+
+[node name="MobTank" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_eocwv")
+
+[node name="UnitZombieTopdownTankV01" type="Sprite2D" parent="."]
+rotation = 1.5707964
+texture = ExtResource("2_shqln")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_x6dc4")
+
+[node name="AnimatedSprite2Dz" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+rotation = 1.5707964
+sprite_frames = SubResource("SpriteFrames_x6dc4")
+animation = &"hitflash"

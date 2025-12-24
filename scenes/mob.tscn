@@ -1,0 +1,49 @@
+[gd_scene load_steps=6 format=3 uid="uid://ib73qn350j4c"]
+
+[ext_resource type="Script" uid="uid://5duhl2mfq5m2" path="res://scripts/mob.gd" id="1_71rcx"]
+[ext_resource type="Texture2D" uid="uid://dk5a6lt7n4mtt" path="res://assets/units/unit_zombie_topdown_shoot_v01.png" id="3_71rcx"]
+[ext_resource type="Texture2D" uid="uid://chlc58oyjujug" path="res://assets/units/unit_zombie_topdown_shoot_hitflash_v01.png" id="4_xsfyf"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nokgg"]
+radius = 44.011364
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s5nov"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_71rcx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_xsfyf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_71rcx")
+}],
+"loop": false,
+"name": &"hitflash",
+"speed": 10.0
+}]
+
+[node name="Mob" type="CharacterBody2D" groups=["mobs"]]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_71rcx")
+mobs_speed = 150.0
+
+[node name="UnitInfantryTopdownIdleV02" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(-1, -7)
+rotation = 1.5707964
+texture = ExtResource("3_71rcx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_nokgg")
+
+[node name="AnimatedSprite2Dz" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(-1, -7)
+rotation = 1.5707964
+sprite_frames = SubResource("SpriteFrames_s5nov")
+animation = &"hitflash"
+frame = 2
+frame_progress = 1.0

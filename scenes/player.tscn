@@ -1,0 +1,173 @@
+[gd_scene load_steps=19 format=3 uid="uid://q474e0jladvb"]
+
+[ext_resource type="Script" uid="uid://csupp5o5avqs7" path="res://scripts/player.gd" id="1_kpjcp"]
+[ext_resource type="Texture2D" uid="uid://dpdhyrf3o5iqd" path="res://assets/units/unit_infantry_topdown_idle_v02.png" id="1_xhfnw"]
+[ext_resource type="Script" uid="uid://dnivlxh5m8luw" path="res://scenes/camera_2d.gd" id="2_tuyoq"]
+[ext_resource type="PackedScene" uid="uid://c710g5pacfyjq" path="res://scenes/gun.tscn" id="3_kne1u"]
+[ext_resource type="Texture2D" uid="uid://ln6l4vih0232" path="res://assets/units/unit_infantry_topdown_shoot_animation_hitflash_v02.png" id="4_cxr5p"]
+[ext_resource type="Texture2D" uid="uid://dulsbhu76ks42" path="res://assets/units/unit_infantry_topdown_shoot_v02.png" id="4_e80uo"]
+[ext_resource type="Texture2D" uid="uid://csg8pr6pal8fo" path="res://assets/units/rifleman-sheet160.png" id="6_fjrip"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kpjcp"]
+radius = 31.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kne1u"]
+radius = 32.01562
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kne1u"]
+bg_color = Color(0, 0, 0, 0.32156864)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e80uo"]
+bg_color = Color(0.51, 0, 0.11899988, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fjrip"]
+radius = 151.08276
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tdg3f"]
+atlas = ExtResource("1_xhfnw")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dtqjt"]
+atlas = ExtResource("4_cxr5p")
+region = Rect2(0, 0, 128, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smehm"]
+atlas = ExtResource("6_fjrip")
+region = Rect2(0, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ur7pv"]
+atlas = ExtResource("6_fjrip")
+region = Rect2(0, 160, 160, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3wgy"]
+atlas = ExtResource("4_e80uo")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cxr5p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tdg3f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dtqjt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tdg3f")
+}],
+"loop": false,
+"name": &"hitflash",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smehm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ur7pv")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3wgy")
+}],
+"loop": false,
+"name": &"shoot",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_xhfnw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_e80uo")
+}],
+"loop": false,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_kpjcp")
+take_damage_color = Color(0.8901961, 0.21568628, 0.40392157, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_kpjcp")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+script = ExtResource("2_tuyoq")
+
+[node name="Gun" parent="." instance=ExtResource("3_kne1u")]
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("CircleShape2D_kne1u")
+debug_color = Color(0.6687079, 0.5016479, 0.26748356, 0.41960785)
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+top_level = true
+offset_left = -79.0
+offset_top = -75.0
+offset_right = 78.0
+offset_bottom = -64.0
+theme_override_styles/background = SubResource("StyleBoxFlat_kne1u")
+theme_override_styles/fill = SubResource("StyleBoxFlat_e80uo")
+value = 100.0
+show_percentage = false
+
+[node name="MagnetArea" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MagnetArea"]
+shape = SubResource("CircleShape2D_fjrip")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_cxr5p")
+animation = &"idle"
+
+[node name="PlayerHUD" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="PlayerHUD"]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PlayerHUD/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_right = 2.0
+offset_bottom = 105.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SelectedActionDisplay" type="Label" parent="PlayerHUD/Control/VBoxContainer"]
+layout_mode = 2
+
+[node name="KillCountDisplay" type="Label" parent="PlayerHUD/Control/VBoxContainer"]
+layout_mode = 2
+
+[node name="MobsCountDisplay" type="Label" parent="PlayerHUD/Control/VBoxContainer"]
+layout_mode = 2
+
+[node name="EssenceCountDisplay" type="Label" parent="PlayerHUD/Control/VBoxContainer"]
+layout_mode = 2

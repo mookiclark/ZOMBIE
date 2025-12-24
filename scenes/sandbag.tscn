@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://u7l1jk5u8s8x"]
+
+[ext_resource type="Texture2D" uid="uid://micd4hayqgno" path="res://assets/obstacles/tile_sandbags_v01.png" id="1_baxx6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lpw7p"]
+size = Vector2(99, 27)
+
+[node name="Sandbag1" type="StaticBody2D"]
+
+[node name="TileSandbagsV01" type="Sprite2D" parent="."]
+texture = ExtResource("1_baxx6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, -3.5)
+shape = SubResource("RectangleShape2D_lpw7p")

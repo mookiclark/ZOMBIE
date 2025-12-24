@@ -1,0 +1,45 @@
+# ------------------------
+# Example .gitignore
+# ------------------------
+
+# Git will ignore these files & folders inside the project so they stay
+# on your machine, but don't get stored in git, and won't get pushed to GitHub
+
+# Godot editor settings (local only)
+.godot/
+
+# Godot generated/imported files
+.import/
+*.import
+
+# Android export folder
+/android/
+
+# VSCode workspace settings
+.vscode/
+
+# Mono / C# (optional, only if using C#)
+.mono/
+*.csproj
+*.sln
+*.userprefs
+
+# Backup, temporary, and swap files
+*.tmp
+*.log
+*.bak
+*.swp
+*.swo
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Build/Export files (ignore compiled games)
+*.exe
+*.apk
+*.pck
+*.zip
+*.app   # macOS
+*.xcodeproj
+*.xcworkspace
